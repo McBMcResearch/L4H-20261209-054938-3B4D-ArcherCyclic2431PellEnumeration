@@ -6,7 +6,7 @@ import Target
 /-- successor of `x` along the cyclic order `w` -/
 def apNxt (w : List ℕ) (x : ℕ) : ℕ := w.getD ((w.idxOf x + 1) % w.length) 0
 
-/-- one-line notation reconstructed from a standard cycle word -/
+/-- one-line form reconstructed from a standard cycle word -/
 def apOne (w : List ℕ) : List ℕ := (List.range w.length).map fun i => apNxt w (i + 1)
 
 def apCW (p : List ℕ) : List ℕ := archerPellCycleWord p
@@ -255,7 +255,7 @@ theorem apOne_mem {n : ℕ} {w : List ℕ} (hc : apCyc n w) : (apOne w).Perm (Li
       have : (k - 1 + 1) % w.length = k := by
         rw [Nat.sub_add_cancel (by omega), Nat.mod_eq_of_lt hklt]
       rw [this, hk, apGetD_idx hxm]
-/-! Part 3: recovering one-line notation from the cycle word -/
+/-! Part 3: recovering one-line form from the cycle word -/
 
 theorem apCyc_of {n : ℕ} {p : List ℕ} (hp : p.Perm (List.range' 1 n))
     (hw : (apCW p).Perm (List.range' 1 n)) (hn : 1 ≤ n) : apCyc n (apCW p) := by
@@ -1154,7 +1154,7 @@ theorem apRed_rotOK {n : ℕ} {w : List ℕ} (hc : apCyc n w) (hn : 2 ≤ n) (hr
   · exact cmp _ _ hqcL hqbL h2
   · exact cmp _ _ hqbL hqdL h3
 
-/-! Part 13: one-line notation of the reduced word -/
+/-! Part 13: one-line form of the reduced word -/
 
 theorem apGetD_map_sub (l : List ℕ) (m i : ℕ) :
     (l.map (fun x => x - m)).getD i 0 = l.getD i 0 - m := by
@@ -1315,7 +1315,7 @@ theorem apOne_red_last {n : ℕ} {w : List ℕ} (hc : apCyc n w) (hn : 2 ≤ n) 
     rw [e2]
     exact apNxt_last_mid hc hn hmid
 
-/-! Part 15: the retained positions of the one-line notation -/
+/-! Part 15: the retained positions of the one-line form -/
 
 /-- original one-line index corresponding to reduced one-line index p -/
 def apPhi (w : List ℕ) (p : ℕ) : ℕ := if p = 0 then 0 else p + apM w
@@ -1426,7 +1426,7 @@ theorem apOne_corr_lt {n : ℕ} {w : List ℕ} (hc : apCyc n w) (hn : 2 ≤ n) (
   · have hm1 : 1 ≤ apM w := by unfold apM; omega
     omega
 
-/-! Part 16: 2431 in the reduced one-line notation lifts -/
+/-! Part 16: 2431 in the reduced one-line form lifts -/
 
 theorem ap2431_lift {n : ℕ} {w : List ℕ} (hc : apCyc n w) (hn : 2 ≤ n) (hr : apRotOK w)
     (hmid : apMid w ≠ []) (h : archerPellContains2431 (apOne (apRed w))) :
@@ -2766,7 +2766,7 @@ theorem apIns2_rotOK_mpr {m : ℕ} {v : List ℕ} (hc : apCyc m v) (hm : 2 ≤ m
     · rw [apRP_getD hc.1 hr' (hg_lt qb hqb), apRP_getD hc.1 hr' (hg_lt qd hqd)]
       exact hg_val qb qd hqb hqd hqb1 hqd1 h3
 
-/-- one-line notation of apIns2 v -/
+/-- one-line form of apIns2 v -/
 theorem apIns2_one_zero {m : ℕ} {v : List ℕ} (hc : apCyc m v) (hm : 2 ≤ m) :
     (apOne (apIns2 v)).getD 0 0 = 2 := by
   have hcw := apIns2_cyc hc (by omega)
